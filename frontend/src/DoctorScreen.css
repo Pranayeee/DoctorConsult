@@ -1,4 +1,4 @@
-/* DoctorScreen.css - Compact Professional Version */
+/* DoctorScreen.css - Enhanced Mobile-First Professional Version */
 :root {
   --vibrant-green: #34A853;
   --warm-orange: #F9A825;
@@ -17,16 +17,25 @@
   --hover-shadow: 0 6px 20px rgba(52, 168, 83, 0.12);
   --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --border-radius: 8px;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
 }
 
+/* Base Mobile-First Styles */
 .doctor-screen {
-  max-width: 1240px;
+  width: 100%;
   margin: 0 auto;
   padding: 8px;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: var(--bg-light);
   min-height: 100vh;
   animation: fadeIn 0.6s ease-out;
+  padding-top: var(--safe-area-top);
+  padding-bottom: var(--safe-area-bottom);
+  padding-left: var(--safe-area-left);
+  padding-right: var(--safe-area-right);
 }
 
 @keyframes fadeIn {
@@ -37,8 +46,8 @@
 .doctor-screen h1 {
   text-align: center;
   color: var(--text-dark);
-  margin-bottom: 20px;
-  font-size: 1.8rem;
+  margin-bottom: 16px;
+  font-size: 1.5rem;
   font-weight: 600;
   padding-bottom: 8px;
   position: relative;
@@ -58,10 +67,10 @@
 
 .doctor-screen h2 {
   color: var(--text-dark);
-  margin: 20px 0 12px 0;
-  font-size: 1.3rem;
+  margin: 16px 0 10px 0;
+  font-size: 1.2rem;
   font-weight: 600;
-  padding-left: 10px;
+  padding-left: 8px;
   position: relative;
 }
 
@@ -72,38 +81,39 @@
   top: 50%;
   transform: translateY(-50%);
   width: 3px;
-  height: 18px;
+  height: 16px;
   background: linear-gradient(180deg, var(--vibrant-green), var(--green-dark));
   border-radius: 2px;
 }
 
 .doctor-screen h3 {
   color: var(--text-dark);
-  margin: 16px 0 12px 0;
+  margin: 14px 0 10px 0;
   font-size: 1.1rem;
   font-weight: 600;
 }
 
-/* Layout Container */
+/* Layout Container - Mobile First */
 .layout-container {
   display: flex;
-  height: calc(100vh - 20px);
-  gap: 20px;
+  flex-direction: column;
+  gap: 16px;
   width: 100%;
-  min-width: 0;
+  min-height: calc(100vh - 20px);
 }
 
-/* Patient Sidebar */
+/* Patient Sidebar - Mobile First */
 .patient-sidebar {
-  width: 320px;
+  width: 100%;
   background: var(--bg-white);
   border: 1px solid var(--border-light);
-  padding: 20px;
+  padding: 16px;
   overflow-y: auto;
   box-shadow: var(--card-shadow);
   border-radius: var(--border-radius);
-  flex-shrink: 0;
   animation: slideInLeft 0.5s ease-out;
+  max-height: 40vh;
+  order: 2;
 }
 
 @keyframes slideInLeft {
@@ -111,15 +121,14 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
-/* Main Content */
+/* Main Content - Mobile First */
 .main-content {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
   padding: 0;
   overflow-y: auto;
   background: transparent;
-  width: 100%;
   animation: slideInRight 0.5s ease-out;
+  order: 1;
 }
 
 @keyframes slideInRight {
@@ -132,12 +141,13 @@
   background: var(--bg-white);
   border: 1px solid var(--border-light);
   border-radius: var(--border-radius);
-  padding: 16px;
-  margin-bottom: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
   cursor: pointer;
   transition: var(--transition-smooth);
   position: relative;
   overflow: hidden;
+  touch-action: manipulation;
 }
 
 .patient-item::before {
@@ -210,8 +220,8 @@
   background: linear-gradient(135deg, var(--green-light), #e8f5e8);
   border: 1px solid var(--vibrant-green);
   border-radius: var(--border-radius);
-  padding: 20px;
-  margin-bottom: 20px;
+  padding: 16px;
+  margin-bottom: 16px;
   box-shadow: var(--card-shadow);
   animation: slideDown 0.5s ease-out;
 }
@@ -225,14 +235,17 @@
   background: linear-gradient(135deg, var(--vibrant-green), var(--green-dark));
   color: white;
   border: none;
-  padding: 10px 20px;
+  padding: 12px 20px;
   border-radius: 6px;
   cursor: pointer;
   margin-top: 12px;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
   transition: var(--transition-smooth);
   box-shadow: 0 2px 8px rgba(52, 168, 83, 0.3);
+  width: 100%;
+  touch-action: manipulation;
+  min-height: 44px;
 }
 
 .save-consultation-btn:hover:not(:disabled) {
@@ -277,7 +290,7 @@
 /* Refresh Button */
 .refresh-btn {
   width: 100%;
-  padding: 10px;
+  padding: 12px;
   background: linear-gradient(135deg, var(--text-light), var(--text-lighter));
   color: white;
   border: none;
@@ -285,8 +298,10 @@
   cursor: pointer;
   margin-top: 12px;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
   transition: var(--transition-smooth);
+  touch-action: manipulation;
+  min-height: 44px;
 }
 
 .refresh-btn:hover:not(:disabled) {
@@ -301,44 +316,43 @@
   box-shadow: none;
 }
 
-/* Top Controls */
+/* Top Controls - Mobile First */
 .top-controls {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 16px;
   background: var(--bg-white);
-  padding: 20px;
+  padding: 16px;
   border-radius: var(--border-radius);
   box-shadow: var(--card-shadow);
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-  gap: 12px;
+  margin-bottom: 16px;
   border: 1px solid var(--border-light);
 }
 
 .lang-group {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
 }
 
 .lang-group label {
   font-weight: 600;
   color: var(--text-light);
-  white-space: nowrap;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .lang-group select {
-  padding: 8px 12px;
+  padding: 12px;
   border: 1px solid var(--border-light);
   border-radius: 6px;
-  font-size: 13px;
+  font-size: 14px;
   background: var(--bg-white);
   color: var(--text-dark);
-  min-width: 140px;
+  width: 100%;
   transition: var(--transition-smooth);
   cursor: pointer;
+  min-height: 44px;
 }
 
 .lang-group select:focus {
@@ -353,21 +367,24 @@
 
 .buttons {
   display: flex;
+  flex-direction: column;
   gap: 10px;
-  flex-wrap: wrap;
+  width: 100%;
 }
 
 .buttons button {
-  padding: 10px 16px;
+  padding: 14px 16px;
   border: none;
   border-radius: 6px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition-smooth);
-  min-width: 120px;
+  width: 100%;
   position: relative;
   overflow: hidden;
+  touch-action: manipulation;
+  min-height: 44px;
 }
 
 .buttons button::before {
@@ -439,14 +456,14 @@
   background: var(--bg-white);
   border: 1px solid var(--border-light);
   border-radius: var(--border-radius);
-  padding: 20px;
+  padding: 16px;
   min-height: 120px;
   max-height: 250px;
   overflow-y: auto;
   font-size: 14px;
   line-height: 1.6;
   color: var(--text-dark);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   box-shadow: var(--card-shadow);
   white-space: pre-wrap;
   word-wrap: break-word;
@@ -469,7 +486,7 @@
   text-align: center;
   padding: 12px;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--vibrant-green);
   background: linear-gradient(135deg, var(--green-light), #e3f2fd);
   border-radius: 6px;
@@ -486,7 +503,7 @@
 /* Form Styles */
 .doctor-screen label {
   display: block;
-  margin: 16px 0 6px 0;
+  margin: 14px 0 6px 0;
   font-weight: 600;
   color: var(--text-dark);
   font-size: 14px;
@@ -507,6 +524,7 @@
   box-sizing: border-box;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  min-height: 120px;
 }
 
 .doctor-screen textarea:focus {
@@ -560,9 +578,9 @@
 
 .translation-config {
   display: flex;
+  flex-direction: column;
   gap: 16px;
-  align-items: end;
-  flex-wrap: wrap;
+  align-items: stretch;
   margin-bottom: 20px;
   padding: 16px;
   background: var(--bg-light);
@@ -573,26 +591,27 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  flex: 1;
-  min-width: 180px;
+  width: 100%;
 }
 
 .lang-select-group label {
   font-weight: 600;
   color: var(--text-dark);
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .lang-select-group select {
-  padding: 10px 12px;
+  padding: 12px;
   border: 1px solid var(--border-light);
   border-radius: 6px;
-  font-size: 13px;
+  font-size: 14px;
   background: var(--bg-white);
   color: var(--text-dark);
   transition: var(--transition-smooth);
   cursor: pointer;
+  width: 100%;
+  min-height: 44px;
 }
 
 .lang-select-group select:focus {
@@ -603,19 +622,22 @@
 
 .translation-buttons {
   display: flex;
+  flex-direction: column;
   gap: 10px;
-  flex: 2;
+  width: 100%;
 }
 
 .translate-btn {
-  padding: 10px 16px;
+  padding: 14px 16px;
   border: none;
   border-radius: 6px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition-smooth);
-  flex: 1;
+  width: 100%;
+  touch-action: manipulation;
+  min-height: 44px;
 }
 
 .translate-btn.primary {
@@ -677,8 +699,9 @@
   padding: 16px;
   border-bottom: 1px solid var(--border-light);
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
 }
 
 .translation-header h5 {
@@ -693,6 +716,8 @@
 .translation-actions {
   display: flex;
   gap: 8px;
+  width: 100%;
+  justify-content: flex-end;
 }
 
 .translation-section {
@@ -706,8 +731,9 @@
 
 .translation-field-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
   margin-bottom: 10px;
 }
 
@@ -715,19 +741,21 @@
   margin: 0;
   font-weight: 600;
   color: var(--text-dark);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .field-sms-btn {
-  padding: 6px 12px;
+  padding: 10px 16px;
   background: var(--vibrant-green);
   color: white;
   border: none;
-  border-radius: 4px;
-  font-size: 11px;
+  border-radius: 6px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition-smooth);
+  width: 100%;
+  min-height: 44px;
 }
 
 .field-sms-btn:hover:not(:disabled) {
@@ -743,23 +771,24 @@
 
 .translated-text {
   width: 100%;
-  padding: 12px;
+  padding: 14px;
   border: 1px solid var(--border-light);
   border-radius: 6px;
   background: var(--bg-light);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--text-dark);
   resize: vertical;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 120px;
 }
 
 .translation-status {
   margin-top: 12px;
-  padding: 10px;
+  padding: 12px;
   border-radius: 6px;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
   text-align: center;
   transition: var(--transition-smooth);
   animation: statusPulse 0.5s ease-out;
@@ -825,21 +854,21 @@
 
 .phone-input-group label {
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
   font-weight: 600;
   color: var(--text-dark);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .phone-input {
   width: 100%;
-  max-width: 280px;
-  padding: 10px 12px;
+  padding: 14px;
   border: 1px solid var(--border-light);
   border-radius: 6px;
-  font-size: 13px;
+  font-size: 14px;
   transition: var(--transition-smooth);
   background: var(--bg-white);
+  min-height: 44px;
 }
 
 .phone-input:focus {
@@ -850,29 +879,31 @@
 
 .phone-input-group small {
   display: block;
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
   color: var(--text-light);
   font-size: 12px;
 }
 
 .sms-buttons {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: 1fr;
   gap: 0.8rem;
   margin-bottom: 1rem;
 }
 
 .sms-btn {
-  padding: 0.8rem 1rem;
+  padding: 1rem;
   border: none;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition-smooth);
   text-align: center;
   position: relative;
   overflow: hidden;
+  touch-action: manipulation;
+  min-height: 44px;
 }
 
 .sms-btn::before {
@@ -929,15 +960,14 @@
   background: linear-gradient(135deg, var(--vibrant-green), var(--green-dark));
   color: white;
   border: none;
-  grid-column: 1 / -1;
   box-shadow: 0 2px 8px rgba(52, 168, 83, 0.3);
 }
 
 .sms-status {
-  padding: 0.8rem;
+  padding: 1rem;
   border-radius: 6px;
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
   text-align: center;
   transition: var(--transition-smooth);
   animation: statusPulse 0.5s ease-out;
@@ -989,24 +1019,26 @@
 
 .export-buttons {
   display: flex;
-  gap: 16px;
+  flex-direction: column;
+  gap: 12px;
   margin-bottom: 20px;
-  flex-wrap: wrap;
-  justify-content: center;
+  align-items: stretch;
 }
 
 .export-btn {
-  padding: 12px 20px;
+  padding: 16px 20px;
   color: white;
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   transition: var(--transition-smooth);
-  min-width: 140px;
+  width: 100%;
   position: relative;
   overflow: hidden;
+  touch-action: manipulation;
+  min-height: 44px;
 }
 
 .export-btn::after {
@@ -1132,7 +1164,7 @@ button:focus,
 select:focus,
 textarea:focus {
   outline: 2px solid var(--vibrant-green);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 /* Disabled state for form when no patient selected */
@@ -1142,105 +1174,59 @@ textarea:disabled {
   color: var(--text-light);
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .doctor-screen {
-    padding: 12px;
-  }
-
-  .doctor-screen h1 {
-    font-size: 1.5rem;
-    margin-bottom: 16px;
-  }
-
-  .layout-container {
-    flex-direction: column;
-    height: auto;
-    gap: 12px;
-  }
-
-  .patient-sidebar {
-    width: 100%;
-    border-radius: var(--border-radius);
-    border-right: none;
-    border-bottom: 1px solid var(--border-light);
-  }
-
-  .main-content {
-    max-width: 100%;
-  }
-
-  .top-controls {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-    padding: 16px;
-  }
-
-  .lang-group {
-    justify-content: center;
-  }
-
-  .buttons {
-    justify-content: center;
-  }
-
-  .buttons button {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .translation-config {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .translation-buttons {
-    flex-direction: column;
-  }
-
-  .export-buttons {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .export-btn {
-    min-width: 0;
-  }
-
-  .sms-buttons {
-    grid-template-columns: 1fr;
-  }
-  
-  .phone-input {
-    max-width: 100%;
-  }
-}
-
+/* Enhanced Mobile Responsive Design */
 @media (max-width: 480px) {
   .doctor-screen {
     padding: 8px;
+    padding-top: var(--safe-area-top);
+    padding-bottom: var(--safe-area-bottom);
   }
 
   .doctor-screen h1 {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
+    margin-bottom: 14px;
   }
 
   .doctor-screen h2 {
     font-size: 1.1rem;
+    margin: 14px 0 8px 0;
   }
 
-  .buttons {
-    flex-direction: column;
+  .doctor-screen h3 {
+    font-size: 1rem;
+    margin: 12px 0 8px 0;
   }
 
-  .buttons button {
-    width: 100%;
+  .layout-container {
+    gap: 12px;
+    min-height: calc(100vh - 16px);
+  }
+
+  .patient-sidebar {
+    padding: 12px;
+    max-height: 35vh;
+  }
+
+  .patient-item {
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+
+  .patient-info-banner {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .top-controls {
+    padding: 12px;
+    gap: 12px;
   }
 
   .transcription {
-    padding: 16px;
+    padding: 12px;
     font-size: 13px;
+    min-height: 100px;
+    max-height: 200px;
   }
 
   .doctor-screen textarea {
@@ -1252,18 +1238,253 @@ textarea:disabled {
   .export-controls,
   .translation-controls {
     padding: 1rem;
+    margin: 1rem 0;
   }
 
   .translation-header {
-    flex-direction: column;
+    padding: 12px;
+  }
+
+  .translation-section {
+    padding: 12px;
+  }
+
+  .export-controls {
+    padding: 16px;
+  }
+
+  .footer-note {
+    padding: 12px;
+    font-size: 11px;
+  }
+}
+
+/* Tablet and Small Desktop Styles */
+@media (min-width: 481px) and (max-width: 1024px) {
+  .doctor-screen {
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  .layout-container {
+    flex-direction: row;
+    height: calc(100vh - 32px);
+  }
+
+  .patient-sidebar {
+    width: 300px;
+    max-height: none;
+    order: 1;
+  }
+
+  .main-content {
+    order: 2;
+  }
+
+  .top-controls {
+    flex-direction: row;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .lang-group {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+  }
+
+  .lang-group select {
+    width: auto;
+    min-width: 140px;
+  }
+
+  .buttons {
+    flex-direction: row;
+    width: auto;
+  }
+
+  .buttons button {
+    width: auto;
+    min-width: 120px;
+  }
+
+  .translation-config {
+    flex-direction: row;
+    align-items: end;
+  }
+
+  .translation-buttons {
+    flex-direction: row;
+  }
+
+  .sms-buttons {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .export-buttons {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .export-btn {
+    width: auto;
+    min-width: 140px;
+  }
+}
+
+/* Desktop Styles */
+@media (min-width: 1025px) {
+  .doctor-screen {
+    max-width: 1240px;
+    padding: 20px;
+  }
+
+  .layout-container {
+    flex-direction: row;
+    height: calc(100vh - 40px);
+    gap: 24px;
+  }
+
+  .patient-sidebar {
+    width: 350px;
+    max-height: none;
+    order: 1;
+  }
+
+  .main-content {
+    order: 2;
+  }
+
+  .top-controls {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+  }
+
+  .lang-group {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+  }
+
+  .lang-group select {
+    width: auto;
+    min-width: 160px;
+  }
+
+  .buttons {
+    flex-direction: row;
+    width: auto;
     gap: 12px;
-    align-items: flex-start;
+  }
+
+  .buttons button {
+    width: auto;
+    min-width: 140px;
+  }
+
+  .translation-config {
+    flex-direction: row;
+    align-items: end;
+  }
+
+  .lang-select-group {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .translation-buttons {
+    flex-direction: row;
+    flex: 2;
+  }
+
+  .translation-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
   }
 
   .translation-field-header {
-    flex-direction: column;
-    gap: 8px;
-    align-items: flex-start;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .field-sms-btn {
+    width: auto;
+  }
+
+  .sms-buttons {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+
+  .export-buttons {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .export-btn {
+    width: auto;
+    min-width: 160px;
+  }
+}
+
+/* Large Desktop Enhancements */
+@media (min-width: 1440px) {
+  .doctor-screen {
+    max-width: 1400px;
+  }
+
+  .patient-sidebar {
+    width: 380px;
+  }
+}
+
+/* Orientation-specific styles */
+@media (max-width: 768px) and (orientation: landscape) {
+  .patient-sidebar {
+    max-height: 30vh;
+  }
+  
+  .layout-container {
+    flex-direction: row;
+    min-height: auto;
+  }
+}
+
+/* High-resolution display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .card-shadow {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .doctor-screen {
+    animation: none;
+  }
+  
+  .patient-sidebar,
+  .main-content,
+  .patient-info-banner,
+  .translation-controls,
+  .sms-controls,
+  .export-controls {
+    animation: none;
+  }
+  
+  .buttons button::before,
+  .sms-btn::before,
+  .export-btn::after {
+    display: none;
+  }
+  
+  .buttons button:hover:not(:disabled),
+  .sms-btn:not(:disabled):hover,
+  .export-btn:hover {
+    transform: none;
   }
 }
 
@@ -1281,10 +1502,21 @@ textarea:disabled {
   .doctor-screen {
     background: white;
     padding: 0;
+    max-width: none;
   }
   
   .transcription {
     border: 1px solid #000;
     box-shadow: none;
+  }
+
+  .layout-container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .patient-sidebar {
+    width: 100%;
+    max-height: none;
   }
 }

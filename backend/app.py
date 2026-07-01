@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 # Fetch Twilio credentials from environment variables
 ACCOUNT_SID = os.environ.get("TWILIO_ACCOUNT_SID")
-AUTH_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN")
+AUTH_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN2")
 MESSAGING_SERVICE_SID = os.environ.get("MESSAGING_SERVICE_SID", "MG5f279602eea059dd0207a0ddc7e18290")
 SARVAM_API_KEY = os.environ.get("SARVAM_API_KEY")
 
